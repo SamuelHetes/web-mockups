@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TSM Smart IT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Goldman+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Goldman Sans', Arial, sans-serif;
+      font-weight: 300;
+      background: #ffffff;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: #ffffff;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    /* LEFT SIDE */
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: 28px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      background: #4f8ef7;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .logo-icon svg { display: block; }
+
+    .logo-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #4f8ef7;
+      letter-spacing: .3px;
+      white-space: nowrap;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 300;
+      color: #1a1f2e;
+      white-space: nowrap;
+      padding: 0 16px 0 4px;
+      border-right: 1px solid rgba(0,0,0,.12);
+      margin-right: 8px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    nav a {
+      color: #444444;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 300;
+      padding: 6px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background .15s, color .15s;
+    }
+
+    nav a:hover {
+      background: rgba(0,0,0,.05);
+      color: #1a1f2e;
+    }
+
+    nav a.active {
+      background: rgba(0,0,0,.05);
+      color: #1a1f2e;
+    }
+
+    .nav-more {
+      position: relative;
+    }
+
+    .nav-more > a::after,
+    nav a.has-arrow::after {
+      content: ' ▾';
+      font-size: 11px;
+      opacity: .6;
+    }
+
+    /* RIGHT SIDE */
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555555;
+      transition: background .15s, color .15s;
+    }
+
+    .icon-btn:hover {
+      background: rgba(0,0,0,.05);
+      color: #1a1f2e;
+    }
+
+    .divider {
+      width: 1px;
+      height: 22px;
+      background: rgba(0,0,0,.12);
+      margin: 0 6px;
+    }
+
+    .profile-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 10px 4px 4px;
+      border-radius: 8px;
+      transition: background .15s;
+    }
+
+    .profile-btn:hover {
+      background: rgba(0,0,0,.05);
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4f8ef7 0%, #a259ff 100%);
+      border: 2px solid rgba(0,0,0,.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .profile-label {
+      font-size: 15px;
+      font-weight: 300;
+      color: #444444;
+      white-space: nowrap;
+    }
+
+    .profile-label::after {
+      content: ' ▾';
+      font-size: 11px;
+      opacity: .6;
+    }
+
+    /* ── LAYOUT ── */
+    .page {
+      display: flex;
+      min-height: calc(100vh - 63px);
+    }
+
+    .content-area {
+      flex: 1;
+      background: #fff;
+    }
+
+    /* ── TOP ACCENT LINE ── */
+    .top-accent {
+      height: 3px;
+      background: #4f8ef7;
+      flex-shrink: 0;
+    }
+
+    /* ── TICKET HEADER ── */
+
+    .ticket-header {
+      padding: 10px 12px 0;
+    }
+
+    .ticket-edit-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 4px;
+    }
+
+    .ticket-edit-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 300;
+      color: #4f8ef7;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ticket-title {
+      font-size: 26px;
+      font-weight: 300;
+      color: #1a1f2e;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .ticket-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .ticket-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ticket-type {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 300;
+      color: #555;
+    }
+
+    .ticket-type svg { color: #4f8ef7; flex-shrink: 0; }
+
+    .ticket-id {
+      font-size: 13px;
+      font-weight: 300;
+      color: #555;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    .badge-risk   { background: #e8472a; color: #fff; }
+    .badge-high   { background: #f5a623; color: #fff; }
+    .badge-normal { background: #6c757d; color: #fff; }
+
+    .ticket-info-row {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+
+    .ticket-dates {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ticket-date-line {
+      font-size: 12px;
+      font-weight: 300;
+      color: #888;
+    }
+
+    .ticket-date-line span {
+      display: inline-block;
+      width: 56px;
+      color: #aaa;
+    }
+
+    .ticket-status-inline {
+      margin-left: 15%;
+      font-size: 12px;
+      font-weight: 300;
+      color: #888;
+    }
+
+    .ticket-status-inline span {
+      display: inline-block;
+      width: 46px;
+      color: #aaa;
+    }
+
+    /* Action row */
+    .ticket-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .act-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 30px;
+      height: 30px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #666;
+      transition: background .15s, color .15s;
+    }
+
+    .act-btn:hover { background: #f0f2f5; color: #1a1f2e; }
+
+    .act-more {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 300;
+      color: #555;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: background .15s;
+    }
+
+    .act-more:hover { background: #f0f2f5; }
+
+    /* Status bar */
+    .ticket-status-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 6px 12px;
+      border-bottom: 1px solid #e4e6ea;
+    }
+
+    .status-label {
+      font-size: 13px;
+      font-weight: 400;
+      color: #333;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .status-label::after {
+      content: ' ▾';
+      font-size: 10px;
+      opacity: .6;
+    }
+
+    .status-progress {
+      flex: 1;
+      height: 6px;
+      background: #e4e6ea;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .status-progress-fill {
+      height: 100%;
+      width: 18%;
+      background: #4caf50;
+      border-radius: 3px;
+    }
+
+    .status-sla {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 300;
+      color: #555;
+      white-space: nowrap;
+    }
+
+    .sla-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #4caf50;
+      flex-shrink: 0;
+    }
+
+    /* ── FORM BODY ── */
+    .form-body { padding: 0 12px; }
+
+    .form-section {
+      padding: 12px 0;
+      margin: 0 -12px;
+      padding-left: 12px;
+      padding-right: 12px;
+      border-bottom: 1px solid #e4e6ea;
+    }
+
+    .form-section:last-child { border-bottom: none; }
+
+    /* person block */
+    .person-block {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .person-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6cb8f0 0%, #4f8ef7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .person-online {
+      width: 11px;
+      height: 11px;
+      background: #4caf50;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      position: absolute;
+      bottom: 1px;
+      right: 1px;
+    }
+
+    .person-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .person-label {
+      font-size: 11px;
+      font-weight: 300;
+      color: #aaa;
+    }
+
+    .person-name {
+      font-size: 14px;
+      font-weight: 300;
+      color: #4f8ef7;
+      text-decoration: none;
+      display: block;
+    }
+
+    .person-dept {
+      font-size: 12px;
+      font-weight: 300;
+      color: #777;
+    }
+
+    .person-contact {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .person-contact a {
+      font-size: 13px;
+      font-weight: 300;
+      color: #4f8ef7;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .person-contact a:hover { text-decoration: underline; }
+
+    /* grid rows */
+    .form-grid {
+      display: grid;
+      gap: 0;
+    }
+
+    .form-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .form-grid-2 { grid-template-columns: 1fr 1fr; }
+    .form-grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+    .form-input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #d0d3d9;
+      background: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 300;
+      color: #1a1f2e;
+      padding: 2px 0;
+      outline: none;
+    }
+    .form-input::placeholder { color: #bbb; }
+    .form-input:focus { border-bottom-color: #4f8ef7; }
+
+    .filter-col {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 300;
+      color: #555;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      user-select: none;
+      border-right: 1px solid #e4e6ea;
+    }
+    .filter-col:last-child { border-right: none; }
+    .filter-col:hover { background: #f7f8fa; color: #1a1f2e; }
+    .sort-arrows {
+      color: #bbb;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 1px;
+      vertical-align: middle;
+      margin-left: 4px;
+    }
+    .sort-arrows svg { display: block; }
+
+    .form-group-label {
+      font-size: 11px;
+      font-weight: 300;
+      color: #aaa;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+    }
+
+    .form-field { padding: 6px 0; }
+
+    .form-field-label {
+      font-size: 11.5px;
+      font-weight: 300;
+      color: #aaa;
+      margin-bottom: 3px;
+    }
+
+    .form-field-value {
+      font-size: 13.5px;
+      font-weight: 400;
+      color: #1a1f2e;
+    }
+
+    .form-field-empty {
+      font-size: 13.5px;
+      font-weight: 300;
+      color: #bbb;
+    }
+
+    /* tag */
+    .form-tag {
+      display: inline-block;
+      background: #f0f2f5;
+      border: 1px solid #e4e6ea;
+      border-radius: 4px;
+      padding: 3px 10px;
+      font-size: 12.5px;
+      font-weight: 300;
+      color: #555;
+    }
+
+    /* person row (coordinator / manager) */
+    .person-small {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+
+    .person-small-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6cb8f0 0%, #4f8ef7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .person-small-avatar .person-online {
+      width: 9px;
+      height: 9px;
+    }
+
+    .person-small-label {
+      font-size: 11.5px;
+      font-weight: 300;
+      color: #aaa;
+    }
+
+    .person-small-name {
+      font-size: 14px;
+      font-weight: 400;
+      color: #1a1f2e;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: 360px;
+      flex-shrink: 0;
+      border-left: 1px solid #e4e6ea;
+      display: flex;
+      flex-direction: column;
+      background: #f0f2f5;
+    }
+
+    /* Tabs */
+    .sidebar-tabs {
+      display: flex;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .sidebar-tabs button {
+      flex: 1;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 13px 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 300;
+      color: #777;
+      cursor: pointer;
+      transition: color .15s, background .15s;
+      white-space: nowrap;
+    }
+
+    .sidebar-tabs button.active {
+      background: #f0f2f5;
+      color: #1a1f2e;
+      font-weight: 400;
+    }
+
+    .sidebar-tabs button:hover:not(.active) {
+      color: #444;
+      background: #f7f8fa;
+    }
+
+    /* Add a note */
+    .sidebar-note {
+      padding: 14px 16px;
+      border-bottom: 1px solid #e4e6ea;
+      flex-shrink: 0;
+      background: #f0f2f5;
+    }
+
+    .sidebar-note input {
+      width: 100%;
+      border: 1px solid #d8dbe0;
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 300;
+      color: #444;
+      background: #fff;
+      outline: none;
+      transition: border-color .15s;
+    }
+
+    .sidebar-note input::placeholder { color: #aaa; }
+    .sidebar-note input:focus { border-color: #4f8ef7; }
+
+    /* Feed */
+    .sidebar-feed {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 0;
+      background: #f0f2f5;
+    }
+
+    .feed-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid #e4e6ea;
+    }
+
+    .feed-item:last-child { border-bottom: none; }
+
+    .feed-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      background: #eef2ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #4f8ef7;
+    }
+
+    .feed-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4f8ef7 0%, #a259ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .feed-body { flex: 1; min-width: 0; }
+
+    .feed-text {
+      font-size: 13px;
+      font-weight: 300;
+      color: #333;
+      line-height: 1.45;
+    }
+
+    .feed-text a {
+      color: #4f8ef7;
+      text-decoration: none;
+    }
+
+    .feed-text a:hover { text-decoration: underline; }
+
+    .feed-time {
+      font-size: 11.5px;
+      color: #aaa;
+      margin-top: 3px;
+    }
+
+    /* Audit / Notification placeholder panels */
+    .tab-panel { display: none; background: #f0f2f5; }
+    .tab-panel.active { display: flex; flex-direction: column; }
+
+    .body-tabs {
+      display: flex;
+      background: #f0f2f5;
+    }
+    .body-tab {
+      flex: 1;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 13px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 300;
+      color: #777;
+      cursor: pointer;
+      transition: color .15s, background .15s;
+      white-space: nowrap;
+    }
+    .body-tab.active {
+      background: #ffffff;
+      color: #1a1f2e;
+      font-weight: 400;
+      border-bottom: 2px solid #ffffff;
+      margin-bottom: -1px;
+      position: relative;
+      z-index: 1;
+    }
+    .body-tab:hover:not(.active) {
+      color: #444;
+      background: #f7f8fa;
+    }
+    .body-tab-panel { display: none; }
+    .body-tab-panel.active { display: block; }
+    .tasks-table th, .tasks-table td { border-right: 1px solid #e4e6ea; }
+    .tasks-table th:first-child, .tasks-table td:first-child { border-left: 1px solid #e4e6ea; }
+
+    .empty-panel {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #bbb;
+      font-size: 13px;
+      font-weight: 300;
+    }
+    .desc-body {
+      font-size: 13px;
+      font-weight: 300;
+      color: #333;
+      line-height: 1.6;
+      overflow: hidden;
+      max-height: 3.2em;
+      transition: max-height .3s ease;
+    }
+    .desc-body.expanded { max-height: 500px; }
+    .desc-toggle {
+      background: none;
+      border: none;
+      padding: 4px 0 0;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 300;
+      color: #4f8ef7;
+      cursor: pointer;
+      display: block;
+    }
+    .desc-toggle:hover { text-decoration: underline; }
+
+    /* ── HOME SCREEN + ROUTING ── */
+    .home-wrap { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+    .home-title { font-size: 22px; font-weight: 300; color: #1a1f2e; margin-bottom: 4px; }
+    .home-sub { font-size: 13px; font-weight: 300; color: #888; margin-bottom: 24px; }
+
+    .cr-card {
+      display: block;
+      text-decoration: none;
+      border: 1px solid #e4e6ea;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      background: #fff;
+      transition: box-shadow .15s, border-color .15s;
+    }
+    .cr-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,.09); border-color: #cdd2da; }
+    .cr-card-top { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+    .cr-card-id { font-size: 12px; font-weight: 300; color: #888; }
+    .cr-card-title { font-size: 16px; font-weight: 300; color: #1a1f2e; margin-bottom: 6px; line-height: 1.3; }
+    .cr-card-desc {
+      font-size: 13px; font-weight: 300; color: #777; line-height: 1.5;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .cr-card-desc.empty { color: #bbb; font-style: italic; }
+    .cr-card-meta { display: flex; gap: 18px; margin-top: 10px; font-size: 12px; font-weight: 300; color: #999; }
+    .cr-card-meta strong { font-weight: 400; color: #555; }
+
+    /* back-to-home link on detail screens */
+    .home-back {
+      padding: 10px 12px 0;
+      font-size: 12px;
+      font-weight: 300;
+    }
+    .home-back a { color: #4f8ef7; text-decoration: none; }
+    .home-back a:hover { text-decoration: underline; }
+
+    .no-tasks {
+      padding: 36px 12px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 300;
+      color: #aaa;
+    }
+
+    /* when expanded, show the whole (possibly very long) description and let the page scroll */
+    .desc-body.expanded { max-height: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+
+  <!-- LEFT -->
+  <div class="header-left">
+
+    <a class="logo-wrap" href="#/">
+      <div class="logo-icon"></div>
+      <span class="logo-text">Telefónica</span>
+    </a>
+
+    <span class="brand-name">TSM Smart IT</span>
+
+    <nav>
+      <a href="#/" class="active">Dashboard</a>
+      <a href="#" class="has-arrow">Console</a>
+      <a href="#">Calendar</a>
+      <a href="#">Smart Recorder</a>
+      <a href="#" class="has-arrow">Create New</a>
+      <a href="#" class="has-arrow">Workspaces</a>
+      <a href="#">Helix Dashboard</a>
+      <div class="nav-more">
+        <a href="#">More</a>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- RIGHT -->
+  <div class="header-right">
+
+    <!-- Search -->
+    <button class="icon-btn" title="Search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+    </button>
+
+    <!-- Open Book -->
+    <button class="icon-btn" title="Documentation">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+      </svg>
+    </button>
+
+    <div class="divider"></div>
+
+    <!-- Profile -->
+    <button class="profile-btn" title="My Profile">
+      <div class="avatar">MP</div>
+      <span class="profile-label">My Profile</span>
+    </button>
+
+  </div>
+
+</header>
+
+<div class="top-accent"></div>
+
+<div id="app"></div>
+
+<script>
+/* ──────────────────────────────────────────────────────────────────────────
+   DATA
+   Each change request is a plain object. The whole UI is rendered from this
+   model, so adding a new request / edge case is just adding an object here.
+   ────────────────────────────────────────────────────────────────────────── */
+
+// Edge case 1 — extremely long description (lots of scrolling once expanded).
+var LONG_DESC = [
+  'This change request covers the scheduled maintenance and repair of the Billing Service infrastructure in the North America region. The scope includes patching of core billing modules, reconfiguration of load balancers, and verification of failover procedures across all production nodes.',
+  'All affected systems have been identified and the rollback plan has been reviewed by the Change Advisory Board. Downtime is expected to be minimal and will occur within the approved maintenance window on 10/06/2026 between 02:00 and 04:00 AM local time.',
+  'Phase 1 — Pre-maintenance validation. The implementation team will confirm that recent backups have completed successfully, that monitoring is in place for every affected node, and that the secondary database cluster is fully synchronised. Any replication lag above five seconds will block the start of the maintenance window until resolved.',
+  'Phase 2 — Database server upgrade. The primary database engine will be upgraded from version 14.7 to 15.3. This includes applying the latest security patches, regenerating statistics, and validating that all stored procedures compile against the new engine. A canary read-replica will be upgraded first and observed for thirty minutes before the primary is touched.',
+  'Phase 3 — Storage capacity expansion. Additional storage volumes will be attached to the production cluster and the existing tablespaces extended. The team will verify that auto-grow thresholds are correctly configured and that alerting fires at 75%, 85% and 95% utilisation.',
+  'Phase 4 — Load balancer reconfiguration. Health-check endpoints will be updated to reflect the new node topology. Connection draining will be enabled so that in-flight requests are allowed to complete before any node is removed from rotation.',
+  'Phase 5 — Failover verification. A controlled failover to the secondary site will be triggered to confirm that automatic promotion works as designed and that the application reconnects without manual intervention. The team will measure the actual recovery time objective and compare it against the documented target of 90 seconds.',
+  'Phase 6 — Smoke testing. A representative set of billing transactions will be replayed against the upgraded environment to confirm correctness. This includes invoice generation, proration, tax calculation and refund processing across at least three customer tiers.',
+  'Phase 7 — Monitoring and observability. Dashboards will be reviewed to ensure that query latency, replication lag, disk I/O and connection pool saturation are all reporting correctly after the upgrade. Any metric that is missing or flat-lined will be treated as a blocker.',
+  'Rollback strategy. Should any acceptance criterion fail, the team will detach the new storage volumes, downgrade the database engine using the pre-captured snapshot, and revert the load balancer configuration to the previous known-good revision. The full rollback has been rehearsed in the staging environment and is expected to take no longer than forty-five minutes.',
+  'Communication plan. Status updates will be posted to the change channel every fifteen minutes during the window. The service desk has been briefed and a holding statement has been prepared in case the maintenance overruns. Affected customers in the EU-WEST-1 region have been notified five business days in advance.',
+  'Post-implementation review. Within 48 hours of completion, the change coordinator will gather metrics on actual downtime, number of failed transactions, and any deviations from the plan. Lessons learned will be recorded and fed back into the standard runbook for future database maintenance changes.'
+].join('<br><br>');
+
+var MED_DESC = 'Perform a standard, low-risk update to the targeted production component within the approved maintenance window. The work has been reviewed by the Change Advisory Board, the rollback plan has been validated in staging, and the affected teams have been notified in advance.';
+
+var SHORT_DESC = 'Restart the affected service after the configuration change has been applied.';
+
+/* Task description variants (edge case 6 — varied task descriptions) */
+var TASK_LONG = [
+  'Allocate additional table space on the production database cluster to support the upcoming storage capacity expansion. Coordinate with the DBA team to identify affected schemas and apply space quotas before the maintenance window begins.',
+  'Validate that every extended tablespace has the correct auto-grow settings and that monitoring alerts fire at the agreed utilisation thresholds. Capture before/after metrics for disk usage, IOPS and average query latency so the post-implementation review has a complete picture.',
+  'Once the allocation is complete, run the regression suite against the affected schemas, confirm replication lag has returned to baseline, and hand over to the verification team with a short written summary of any anomalies observed during the change.'
+].join('<br><br>');
+
+var TASK_MED = 'Configure and deploy the updated rule set to accommodate the new network segment introduced as part of the infrastructure expansion. The change must be validated in the staging environment prior to the production rollout.';
+
+var TASK_SHORT = 'Renew and deploy the updated SSL certificate on the production load balancer.';
+
+var TASK_EMPTY = '';
+
+function task(seq, tas, name, summary, group, opCat, desc) {
+  return {
+    seq: seq, tas: tas, name: name, summary: summary,
+    status: 'Staged', statusReason: 'Staging in Progress',
+    group: group, opCat: opCat, desc: desc,
+    created: '03/06/2026 10:14:22 PM',
+    schedStart: 'Jun 10, 2026 02:00 AM', schedEnd: 'Jun 10, 2026 04:00 AM',
+    actStart: 'Jun 10, 2026 02:14 AM', actEnd: 'Jun 10, 2026 03:58 AM',
+    note: { init: 'MK', by: 'Mikael Karlsson', text: 'Work prepared and validated for the maintenance window.' }
+  };
+}
+
+/* Edge case 5 — a request with 15 tasks, each with a rotating description variant */
+function buildBigTaskList() {
+  var names = ['SNAPSHOT CREATE','RACK POWER DOWN','CABLE RELABEL','PDU SWAP','SWITCH RECONFIG',
+               'STORAGE REMAP','HOST EVACUATION','BIOS UPDATE','FIRMWARE FLASH','VLAN MIGRATION',
+               'DNS CUTOVER','LOAD TEST','MONITORING WIRE-UP','BACKUP VERIFY','SIGN-OFF'];
+  var summaries = ['create restore point before relocation','power down rack R-42 safely',
+    'relabel all patch cables in row C','swap failed PDU on rack R-43','reconfigure top-of-rack switch uplinks',
+    'remap storage LUNs to new controllers','evacuate guests from host esx-07','apply pending BIOS update on blades',
+    'flash NIC firmware to certified version','migrate guests to the new VLAN','cut DNS records over to new IPs',
+    'run synthetic load against new racks','wire up monitoring for relocated hosts','verify backups after relocation',
+    'collect implementation sign-off'];
+  var groups = ['T-Systems','Infrastructure Ops','Network Operations','Security Engineering'];
+  var cats = ['Database Administration','Facilities','Network Security','Data Management','Security Management'];
+  var descs = [TASK_LONG, TASK_EMPTY, TASK_SHORT, TASK_MED];
+  var arr = [];
+  for (var i = 0; i < 15; i++) {
+    arr.push(task(i + 1, 'TAS0000000059' + (10 + i), names[i], summaries[i],
+                  groups[i % groups.length], cats[i % cats.length], descs[i % descs.length]));
+  }
+  return arr;
+}
+
+var REQUESTS = [
+  /* 1 ─ extremely long description + a few varied tasks */
+  {
+    id: 'CRQ000001014764',
+    title: 'Scheduled maintenance - database server upgrade and storage capacity expansion',
+    risk: 'Risk Level 1', priority: 'High', cls: 'Class Normal',
+    created: '02/06/2026 2:34:06 PM', updated: '03/06/2026 11:07:57 AM',
+    status: 'Scheduled For Approval', target: '10/06/2026 9:00:00 AM',
+    desc: LONG_DESC,
+    tasks: [
+      task(1, 'TAS000000005711', 'SNAPSHOT CREATE', 'need database admin to allocate more table space', 'T-Systems', 'Database Administration', TASK_SHORT),
+      task(2, 'TAS000000005724', 'FIREWALL UPDATE', 'configure firewall rules for new network segment', 'Network Operations', 'Network Security', TASK_LONG),
+      task(3, 'TAS000000005738', 'SSL CERT RENEWAL', 'update SSL certificates on production load balancer', 'T-Systems', 'Security Management', TASK_EMPTY),
+      task(4, 'TAS000000005751', 'BACKUP MIGRATION', 'migrate legacy backup jobs to new storage infrastructure', 'Security Engineering', 'Data Management', TASK_MED)
+    ]
+  },
+  /* 2 ─ empty description */
+  {
+    id: 'CRQ000001014765',
+    title: 'Network switch firmware upgrade - core distribution layer',
+    risk: 'Risk Level 2', priority: 'Normal', cls: 'Class Normal',
+    created: '04/06/2026 9:12:00 AM', updated: '04/06/2026 9:40:11 AM',
+    status: 'Request For Authorization', target: '12/06/2026 11:00:00 PM',
+    desc: '',
+    tasks: [
+      task(1, 'TAS000000005760', 'PRE-CHECK', 'capture current switch configuration', 'Network Operations', 'Network Security', TASK_MED),
+      task(2, 'TAS000000005761', 'FIRMWARE FLASH', 'flash firmware on core distribution switches', 'Network Operations', 'Network Security', TASK_SHORT)
+    ]
+  },
+  /* 3 ─ short description, no "Show more" button */
+  {
+    id: 'CRQ000001014766',
+    title: 'Add monitoring agent to new application servers',
+    risk: 'Risk Level 4', priority: 'Normal', cls: 'Class Standard',
+    created: '05/06/2026 1:05:42 PM', updated: '05/06/2026 1:22:09 PM',
+    status: 'Planning In Progress', target: '11/06/2026 6:00:00 PM',
+    desc: SHORT_DESC,
+    tasks: [
+      task(1, 'TAS000000005770', 'AGENT INSTALL', 'install monitoring agent on app-prod-09..12', 'Infrastructure Ops', 'Monitoring', TASK_SHORT),
+      task(2, 'TAS000000005771', 'DASHBOARD WIRE-UP', 'add new hosts to the service dashboard', 'Infrastructure Ops', 'Monitoring', TASK_MED)
+    ]
+  },
+  /* 4 ─ request with no tasks */
+  {
+    id: 'CRQ000001014767',
+    title: 'Decommission legacy reporting service',
+    risk: 'Risk Level 3', priority: 'Normal', cls: 'Class Normal',
+    created: '05/06/2026 4:48:17 PM', updated: '06/06/2026 8:03:55 AM',
+    status: 'Draft', target: '20/06/2026 9:00:00 AM',
+    desc: MED_DESC,
+    tasks: []
+  },
+  /* 5 ─ request with 15 tasks */
+  {
+    id: 'CRQ000001014768',
+    title: 'Data center migration - phase 2 rack relocation',
+    risk: 'Risk Level 1', priority: 'High', cls: 'Class Normal',
+    created: '06/06/2026 7:30:00 AM', updated: '07/06/2026 10:11:48 AM',
+    status: 'Scheduled For Approval', target: '15/06/2026 2:00:00 AM',
+    desc: MED_DESC,
+    tasks: buildBigTaskList()
+  },
+  /* 6 ─ tasks with deliberately varied descriptions */
+  {
+    id: 'CRQ000001014769',
+    title: 'Quarterly security patching - Linux fleet',
+    risk: 'Risk Level 2', priority: 'High', cls: 'Class Normal',
+    created: '07/06/2026 6:15:30 AM', updated: '07/06/2026 6:51:02 AM',
+    status: 'Scheduled For Review', target: '18/06/2026 1:00:00 AM',
+    desc: MED_DESC,
+    tasks: [
+      task(1, 'TAS000000005780', 'PATCH STAGING', 'apply patches to the staging fleet first', 'Security Engineering', 'Security Management', TASK_LONG),
+      task(2, 'TAS000000005781', 'REBOOT WINDOW', 'reboot patched staging hosts', 'Security Engineering', 'Security Management', TASK_EMPTY),
+      task(3, 'TAS000000005782', 'PROD WAVE 1', 'patch production wave 1 (web tier)', 'Infrastructure Ops', 'Security Management', TASK_SHORT),
+      task(4, 'TAS000000005783', 'PROD WAVE 2', 'patch production wave 2 (app tier)', 'Infrastructure Ops', 'Security Management', TASK_MED),
+      task(5, 'TAS000000005784', 'VERIFY', 'verify CVEs remediated across the fleet', 'Security Engineering', 'Security Management', TASK_LONG)
+    ]
+  }
+];
+
+/* ──────────────────────────────────────────────────────────────────────────
+   HELPERS
+   ────────────────────────────────────────────────────────────────────────── */
+function findReq(id) {
+  for (var i = 0; i < REQUESTS.length; i++) if (REQUESTS[i].id === id) return REQUESTS[i];
+  return null;
+}
+function findTask(req, tas) {
+  for (var i = 0; i < req.tasks.length; i++) if (req.tasks[i].tas === tas) return req.tasks[i];
+  return null;
+}
+function priorityBadge(p) {
+  var cls = p === 'High' ? 'badge-high' : 'badge-normal';
+  return '<span class="badge ' + cls + '">' + p + '</span>';
+}
+
+var ICON_SHARE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>';
+var ICON_STAR = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+var ICON_PRINT = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
+var ICON_REFRESH = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>';
+var ICON_FEED = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>';
+var SORT_ARROWS = '<span class="sort-arrows"><svg width="7" height="5" viewBox="0 0 7 5"><polygon points="3.5,0 7,5 0,5" fill="#bbb"/></svg><svg width="7" height="5" viewBox="0 0 7 5"><polygon points="3.5,5 0,0 7,0" fill="#bbb"/></svg></span>';
+
+var ICON_COPY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+
+/* Static side tabs of the change request — reproduced 1:1 from the original markup */
+var RELATED_ITEMS_HTML =
+  '<div style="padding:20px;">' +
+    '<table class="tasks-table" style="width:100%;border-collapse:collapse;font-size:13px;font-weight:300;border-top:1px solid #e4e6ea;">' +
+      '<thead><tr style="border-bottom:1px solid #e4e6ea;">' +
+        ['ID','Relationship type','Title','Status','Assignee','Assigned group','Create date'].map(function (h) {
+          return '<th style="padding:14px 10px;text-align:left;font-weight:400;color:#555;white-space:nowrap;cursor:pointer;">' + h + ' ' + SORT_ARROWS + '</th>';
+        }).join('') +
+      '</tr></thead>' +
+      '<tbody>' +
+        [['AOT482910374','DELXVIF1','02/06/26 03:44:12 PM'],['AOT391047285','DELXVIF2','29/05/26 11:27:38 AM'],
+         ['AOT574820193','DELXVIF3','03/06/26 10:21:08 PM'],['AOT628374910','DELXVIF4','01/06/26 08:15:54 AM'],
+         ['AOT715938204','DELXVIF5','31/05/26 07:52:19 PM'],['AOT839201746','DELXVIF6','03/06/26 02:07:44 AM'],
+         ['AOT947362815','DELXVIF7','01/06/26 04:31:27 PM'],['AOT163847592','DELXVIF8','30/05/26 09:48:11 AM']]
+        .map(function (r) {
+          return '<tr style="border-bottom:1px solid #e4e6ea;">' +
+            '<td style="padding:8px 10px;"><a href="#" style="color:#1a9e9e;text-decoration:none;">' + r[0] + '</a></td>' +
+            '<td style="padding:8px 10px;color:#555;">Created</td>' +
+            '<td style="padding:8px 10px;color:#333;">' + r[1] + ': -Downtime</td>' +
+            '<td style="padding:8px 10px;color:#555;">Current unavailability</td>' +
+            '<td style="padding:8px 10px;color:#555;"></td>' +
+            '<td style="padding:8px 10px;color:#555;"></td>' +
+            '<td style="padding:8px 10px;color:#555;">' + r[2] + '</td>' +
+          '</tr>';
+        }).join('') +
+      '</tbody>' +
+    '</table>' +
+  '</div>';
+
+var DOCUMENTS_HTML =
+  '<div style="padding:20px;">' +
+    '<table class="tasks-table" style="width:100%;border-collapse:collapse;font-size:13px;font-weight:300;border-top:1px solid #e4e6ea;">' +
+      '<thead><tr style="border-bottom:1px solid #e4e6ea;">' +
+        ['Document type','No of attachments','Date'].map(function (h) {
+          return '<th style="padding:14px 10px;text-align:left;font-weight:400;color:#555;white-space:nowrap;">' + h + ' ' + SORT_ARROWS + '</th>';
+        }).join('') +
+      '</tr></thead>' +
+      '<tbody>' +
+        '<tr style="border-bottom:1px solid #e4e6ea;">' +
+          '<td style="padding:8px 10px;color:#333;display:flex;align-items:center;gap:6px;"><span onclick="toggleDocRow(this, \'doc-expand-1\')" style="cursor:pointer;color:#888;font-size:10px;user-select:none;transition:transform .15s;display:inline-block;">&#9654;</span> Change Plan</td>' +
+          '<td style="padding:8px 10px;color:#555;">3</td>' +
+          '<td style="padding:8px 10px;color:#555;">03/06/26 09:41:05 PM</td>' +
+        '</tr>' +
+        '<tr id="doc-expand-1" style="display:none;border-bottom:1px solid #e4e6ea;background:#f7f8fa;"><td colspan="3" style="padding:8px 16px 12px;">' +
+          '<table style="width:100%;border-collapse:collapse;font-size:12px;font-weight:300;border:1px solid #e4e6ea;">' +
+            '<thead><tr style="border-bottom:1px solid #e4e6ea;background:#fff;"><th style="padding:8px 10px;text-align:left;font-weight:400;color:#555;">Description</th><th style="padding:8px 10px;text-align:left;font-weight:400;color:#555;border-left:1px solid #e4e6ea;">change_plan_v2.pdf</th></tr></thead>' +
+            '<tbody><tr><td style="padding:8px 10px;color:#333;">Implementation steps for scheduled DB maintenance window</td><td style="padding:8px 10px;border-left:1px solid #e4e6ea;"><a href="#" style="color:#1a9e9e;text-decoration:none;">change_plan_v2.pdf</a></td></tr></tbody>' +
+          '</table>' +
+        '</td></tr>' +
+        '<tr style="border-bottom:1px solid #e4e6ea;">' +
+          '<td style="padding:8px 10px;color:#333;display:flex;align-items:center;gap:6px;"><span onclick="toggleDocRow(this, \'doc-expand-2\')" style="cursor:pointer;color:#888;font-size:10px;user-select:none;transition:transform .15s;display:inline-block;">&#9654;</span> Risk Assessment</td>' +
+          '<td style="padding:8px 10px;color:#555;">1</td>' +
+          '<td style="padding:8px 10px;color:#555;">03/06/26 09:55:22 PM</td>' +
+        '</tr>' +
+        '<tr id="doc-expand-2" style="display:none;border-bottom:1px solid #e4e6ea;background:#f7f8fa;"><td colspan="3" style="padding:8px 16px 12px;">' +
+          '<table style="width:100%;border-collapse:collapse;font-size:12px;font-weight:300;border:1px solid #e4e6ea;">' +
+            '<thead><tr style="border-bottom:1px solid #e4e6ea;background:#fff;"><th style="padding:8px 10px;text-align:left;font-weight:400;color:#555;">Description</th><th style="padding:8px 10px;text-align:left;font-weight:400;color:#555;border-left:1px solid #e4e6ea;">risk_assessment_final.docx</th></tr></thead>' +
+            '<tbody><tr><td style="padding:8px 10px;color:#333;">Risk evaluation and mitigation plan for production storage changes</td><td style="padding:8px 10px;border-left:1px solid #e4e6ea;"><a href="#" style="color:#1a9e9e;text-decoration:none;">risk_assessment_final.docx</a></td></tr></tbody>' +
+          '</table>' +
+        '</td></tr>' +
+      '</tbody>' +
+    '</table>' +
+  '</div>';
+
+var CI_OUTAGES_HTML = (function () {
+  var heads = ['CI ID','CI Name','Relationship Type','Request Type','Status','Product Name','Serial Number','Environment',
+    'Scheduled Start Date','Scheduled End Date','Actual Start Date','Actual End Date','Request ID','Freeze Name','Freeze Start Date','Freeze End Date'];
+  var rows = [['CI000047291','db-prod-eu-01'],['CI000039847','storage-eu-west-02'],['CI000058312','backup-srv-eu-03'],['CI000071485','fw-core-frankfurt-01']];
+  return '<div style="padding:20px;overflow-x:auto;">' +
+    '<table class="tasks-table" style="width:100%;border-collapse:collapse;font-size:13px;font-weight:300;border-top:1px solid #e4e6ea;min-width:1400px;">' +
+      '<thead><tr style="border-bottom:1px solid #e4e6ea;">' +
+        heads.map(function (h) { return '<th style="padding:14px 10px;text-align:left;font-weight:400;color:#555;white-space:nowrap;">' + h + ' ' + SORT_ARROWS + '</th>'; }).join('') +
+      '</tr></thead>' +
+      '<tbody>' +
+        rows.map(function (r) {
+          return '<tr style="border-bottom:1px solid #e4e6ea;">' +
+            '<td style="padding:8px 10px;"><a href="#" style="color:#1a9e9e;text-decoration:none;">' + r[0] + '</a></td>' +
+            '<td style="padding:8px 10px;color:#333;">' + r[1] + '</td>' +
+            '<td style="padding:8px 10px;color:#555;">Related to</td>' +
+            '<td style="padding:8px 10px;color:#555;">Configuration Item</td>' +
+            '<td style="padding:8px 10px;color:#555;">Deployed</td>' +
+            '<td style="padding:8px 10px;color:#555;"></td>' +
+            '<td style="padding:8px 10px;color:#555;"></td>' +
+            '<td style="padding:8px 10px;color:#555;">Production</td>' +
+            '<td style="padding:8px 10px;color:#555;"></td>' +
+            '<td style="padding:8px 10px;color:#555;"></td>' +
+            '<td style="padding:8px 10px;color:#555;"></td>' +
+            '<td style="padding:8px 10px;color:#555;"></td>' +
+            '<td style="padding:8px 10px;"><a href="#" style="color:#1a9e9e;text-decoration:none;">CRQ000001014259</a></td>' +
+            '<td style="padding:8px 10px;color:#555;"></td>' +
+            '<td style="padding:8px 10px;color:#555;"></td>' +
+            '<td style="padding:8px 10px;color:#555;"></td>' +
+          '</tr>';
+        }).join('') +
+      '</tbody>' +
+    '</table>' +
+  '</div>';
+})();
+
+/* ──────────────────────────────────────────────────────────────────────────
+   RENDER — HOME
+   ────────────────────────────────────────────────────────────────────────── */
+function renderHome() {
+  var cards = REQUESTS.map(function (r) {
+    var descText = r.desc ? r.desc.replace(/<br><br>/g, ' ') : 'No description provided';
+    var descCls = r.desc ? '' : ' empty';
+    return '<a class="cr-card" href="#/request/' + r.id + '">' +
+        '<div class="cr-card-top">' +
+          '<span class="cr-card-id">' + r.id + '</span>' +
+          '<span class="badge badge-risk">' + r.risk + '</span>' +
+          priorityBadge(r.priority) +
+          '<span class="badge badge-normal">' + r.cls + '</span>' +
+        '</div>' +
+        '<div class="cr-card-title">' + r.title + '</div>' +
+        '<div class="cr-card-desc' + descCls + '">' + descText + '</div>' +
+        '<div class="cr-card-meta">' +
+          '<span><strong>Status:</strong> ' + r.status + '</span>' +
+          '<span><strong>Tasks:</strong> ' + r.tasks.length + '</span>' +
+          '<span><strong>Target:</strong> ' + r.target + '</span>' +
+        '</div>' +
+      '</a>';
+  }).join('');
+
+  document.getElementById('app').innerHTML =
+    '<div class="home-wrap">' +
+      '<div class="home-title">Change Requests</div>' +
+      '<div class="home-sub">' + REQUESTS.length + ' change requests &middot; click a request to open it</div>' +
+      cards +
+    '</div>';
+  document.title = 'TSM Smart IT — Change Requests';
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   RENDER — REQUEST DETAIL
+   ────────────────────────────────────────────────────────────────────────── */
+function renderRequest(req) {
+  var descBlock;
+  if (req.desc) {
+    descBlock =
+      '<div class="desc-body" id="descBody">' + req.desc + '</div>' +
+      '<button class="desc-toggle" id="descToggle" style="display:none;" onclick="toggleDesc()">Show more</button>';
+  } else {
+    descBlock = '<div class="desc-body">None set</div>';
+  }
+
+  var taskRows;
+  if (req.tasks.length === 0) {
+    taskRows = '<tr><td colspan="9" style="padding:32px 10px;text-align:center;color:#aaa;font-weight:300;">No items.</td></tr>';
+  } else {
+    taskRows = req.tasks.map(function (t) {
+      var href = '#/request/' + req.id + '/task/' + t.tas;
+      return '<tr style="border-bottom:1px solid #e4e6ea;cursor:pointer;"' +
+        ' onclick="location.hash=\'' + href + '\'"' +
+        ' onmouseenter="this.style.background=\'#f7f8fa\'" onmouseleave="this.style.background=\'\'">' +
+        '<td style="padding:22px 10px;color:#555;">' + t.seq + '</td>' +
+        '<td style="padding:22px 10px;color:#333;">' + t.name + '</td>' +
+        '<td style="padding:22px 10px;"><a href="' + href + '" style="color:#1a9e9e;text-decoration:none;">' + t.tas + ': ' + t.summary + '</a></td>' +
+        '<td style="padding:22px 10px;color:#555;">' + t.status + '</td>' +
+        '<td style="padding:22px 10px;color:#555;">' + t.statusReason + '</td>' +
+        '<td style="padding:22px 10px;color:#555;">' + t.group + '</td>' +
+        '<td style="padding:22px 10px;color:#555;"></td>' +
+        '<td style="padding:22px 10px;color:#555;"></td>' +
+        '<td style="padding:22px 10px;color:#555;"></td>' +
+        '</tr>';
+    }).join('');
+  }
+
+  var taskHeads = ['Sequence','Name','Summary','Status','Status Reason','Assignee Group','Assignee','SLA Status','SLA Due Date']
+    .map(function (h) {
+      return '<th style="padding:22px 10px;text-align:left;font-weight:400;color:#555;white-space:nowrap;cursor:pointer;">' + h + ' ' + SORT_ARROWS + '</th>';
+    }).join('');
+
+  var html =
+  '<div class="page">' +
+    '<div class="content-area">' +
+
+      '<div class="home-back"><a href="#/">&#8592; All change requests</a></div>' +
+
+      '<div class="ticket-header">' +
+
+        '<div class="ticket-meta-row">' +
+          '<div class="ticket-meta">' +
+            '<span class="ticket-type">' +
+              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>' +
+              ' Change Request' +
+            '</span>' +
+            '<span class="ticket-id">' + req.id + '</span>' +
+            '<span class="badge badge-risk">' + req.risk + '</span>' +
+            priorityBadge(req.priority) +
+            '<span class="badge badge-normal">' + req.cls + '</span>' +
+          '</div>' +
+          '<div class="ticket-actions">' +
+            '<button class="act-btn" title="Share">' + ICON_SHARE + '</button>' +
+            '<button class="act-btn" title="Favourite">' + ICON_STAR + '</button>' +
+            '<button class="act-btn" title="Print">' + ICON_PRINT + '</button>' +
+            '<button class="act-btn" title="Refresh">' + ICON_REFRESH + '</button>' +
+            '<button class="act-btn" title="Copy">' + ICON_COPY + '</button>' +
+            '<button class="act-more">More &#9662;</button>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="ticket-title">' + req.title + '</div>' +
+
+        '<div class="ticket-info-row">' +
+          '<div class="ticket-dates">' +
+            '<div class="ticket-date-line"><span>Created</span>' + req.created + '</div>' +
+            '<div class="ticket-date-line"><span>Updated</span>' + req.updated + '</div>' +
+          '</div>' +
+          '<div class="ticket-status-inline"><span>Status</span>' + req.status + '</div>' +
+        '</div>' +
+
+      '</div>' +
+
+      '<div class="ticket-status-bar">' +
+        '<div class="status-progress"><div class="status-progress-fill"></div></div>' +
+        '<div class="status-sla"><div class="sla-dot"></div>Target date is ' + req.target + '</div>' +
+      '</div>' +
+
+      '<div style="height:40px;background:#f5a623;display:flex;align-items:center;justify-content:space-between;padding:0 12px;">' +
+        '<div style="display:flex;align-items:center;gap:8px;">' +
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a1f2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>' +
+          '<span style="font-size:13px;font-weight:300;color:#1a1f2e;">This change request is not yet approved by all required parties</span>' +
+        '</div>' +
+        '<div style="display:flex;align-items:center;gap:14px;">' +
+          '<span style="font-size:13px;font-weight:300;color:#1a1f2e;">1 awaiting approval,&nbsp;&nbsp;2 approved</span>' +
+          '<button style="background:#f0f2f5;border:none;border-radius:4px;padding:5px 12px;font-family:inherit;font-size:13px;font-weight:300;color:#444;cursor:pointer;">Show approvers</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="form-body">' +
+
+        '<div class="form-section" style="display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto;row-gap:5px;align-items:center;">' +
+          '<div class="person-avatar" style="grid-column:1;grid-row:1/3;align-self:center;justify-self:start;">AA<div class="person-online"></div></div>' +
+          '<div class="person-label" style="grid-column:1;grid-row:1;padding-left:56px;">Customer</div>' +
+          '<div class="person-label" style="grid-column:2;grid-row:1;">Department</div>' +
+          '<a href="#" style="grid-column:3;grid-row:1;font-size:13px;font-weight:300;color:#4f8ef7;text-decoration:none;display:flex;align-items:center;gap:6px;">' +
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.58 3.38 2 2 0 0 1 3.55 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>' +
+            ' 1 212 555-5454' +
+          '</a>' +
+          '<a href="#" class="person-name" style="grid-column:1;grid-row:2;padding-left:56px;">Allen Allbrook</a>' +
+          '<div class="form-field-value" style="grid-column:2;grid-row:2;">IT Operations</div>' +
+          '<a href="#" style="grid-column:3;grid-row:2;font-size:13px;font-weight:300;color:#4f8ef7;text-decoration:none;display:flex;align-items:center;gap:6px;">' +
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>' +
+            ' Allen@petramco.com' +
+          '</a>' +
+        '</div>' +
+
+        '<div class="form-section form-grid form-grid-3" style="border-bottom:none;">' +
+          '<div>' +
+            '<div class="form-field"><div class="form-field-label">Location company</div><div class="form-field-value">Calbro Services</div></div>' +
+            '<div class="form-field"><div class="form-field-label">Location</div><div class="form-field-value">New York &#8211; Floor 4</div></div>' +
+            '<div class="form-field"><div class="form-field-label">Change Area</div><div class="form-field-value">IT</div></div>' +
+            '<div class="form-field"><div class="form-field-label">Template+</div><div class="form-field-value"><button style="background:#f0f2f5;border:none;border-radius:4px;padding:4px 10px;font-family:inherit;font-size:12px;font-weight:300;color:#444;cursor:pointer;">SA Correlation Console</button></div></div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="form-field"><div class="form-field-label">Change reason</div><div class="form-field-value">Fix/Repair</div></div>' +
+            '<div class="form-field"><div class="form-field-label">Environment</div><div class="form-field-value">Production</div></div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="form-field"><div class="form-field-label">Operational category</div><div class="form-field-value">IT</div></div>' +
+            '<div class="form-field"><div class="form-field-label">Product Category</div><div class="form-field-value">None Set</div></div>' +
+            '<div class="form-field"><div class="form-field-label">Service</div><div class="form-field-value">None Set</div></div>' +
+            '<div class="form-field"><div class="form-field-label">CI ID+</div><div class="form-field-value">None Set</div></div>' +
+            '<div class="form-field"><div class="form-field-label">CI Name+</div><div class="form-field-value">None Set</div></div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="form-section" style="padding-top:0;">' +
+          '<div class="form-grid form-grid-3" style="display:grid;">' +
+            '<div style="grid-column:span 1;">' +
+              '<div class="form-field-label" style="margin-bottom:4px;">Description</div>' +
+              descBlock +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="form-section form-grid form-grid-3">' +
+          '<div>' +
+            '<div class="person-small"><div class="person-small-avatar">AA<div class="person-online"></div></div><div><div class="person-small-label">Change Coordinator</div><div class="person-small-name">Allen Allbrook</div></div></div>' +
+            '<div class="form-field" style="padding-top:8px;"><div class="form-field-label">Change coordinator group</div><div class="form-field-value">IT Change Management</div></div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="person-small"><div class="person-small-avatar" style="background:linear-gradient(135deg,#6dd5a0 0%,#38a169 100%);">MK<div class="person-online"></div></div><div><div class="person-small-label">Implementor</div><div class="person-small-name">Mikael Karlsson</div></div></div>' +
+            '<div class="form-field" style="padding-top:8px;"><div class="form-field-label">Implementor Group</div><div class="form-field-value">Infrastructure Ops</div></div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="person-small"><div class="person-small-avatar" style="background:linear-gradient(135deg,#f0a070 0%,#e07040 100%);">AB<div class="person-online" style="background:#e84545;"></div></div><div><div class="person-small-label">Change Manager</div><div class="person-small-name">Axel Bernard</div></div></div>' +
+            '<div class="form-field" style="padding-top:8px;"><div class="form-field-label">Change manager group</div><div class="form-field-value">Global Change Management</div></div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="form-section">' +
+          '<div class="form-field-label" style="margin-bottom:8px;">Impacted Areas</div>' +
+          '<span class="form-tag">EU-WEST-1 / Frankfurt DC / Production</span>' +
+        '</div>' +
+
+        '<div class="form-section form-grid form-grid-4">' +
+          '<div>' +
+            '<div class="form-field"><div class="form-field-label">Scheduled dates</div><div class="form-field-value">Jun 10, 2026 02:00 AM</div><div class="form-field-value">Jun 10, 2026 04:00 AM</div></div>' +
+            '<div class="form-field"><div class="form-field-label">Service Affecting</div><div class="form-field-value">No</div></div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="form-field"><div class="form-field-label">Requested Dates</div></div>' +
+            '<div class="form-field"><div class="form-field-label">Requested SA Begin Date</div></div>' +
+            '<div class="form-field"><div class="form-field-label">Requested SA End Date</div></div>' +
+            '<div class="form-field"><div class="form-field-label">Change Successful?</div><div class="form-field-value">No</div></div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="form-field"><div class="form-field-label">Target date</div><div class="form-field-value" style="color:#aaa;">None</div></div>' +
+            '<div class="form-field"><div class="form-field-label">Failure Reason</div><input class="form-input" type="text" placeholder="Start typing..." style="max-width:140px;" /></div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="form-field"><div class="form-field-label">Actual dates</div><div class="form-field-value" style="color:#aaa;">None</div><div class="form-field-value" style="color:#aaa;">None</div></div>' +
+            '<div class="form-field"><div class="form-field-label">Completed Date</div></div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="form-section form-grid form-grid-3" style="position:relative;padding-bottom:36px;border-bottom:none;">' +
+          '<div>' +
+            '<div class="form-field"><div class="form-field-label">ASTEA ID</div><div class="form-field-value" style="color:#aaa;">None set</div></div>' +
+            '<div class="form-field"><div class="form-field-label">Related Release ID</div><div class="form-field-value" style="color:#aaa;">None set</div></div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="form-field"><div class="form-field-label">External Change ID</div><div class="form-field-value" style="color:#aaa;">None set</div></div>' +
+            '<div class="form-field"><div class="form-field-label">NTX ID</div><div class="form-field-value" style="color:#aaa;">None set</div></div>' +
+            '<div class="form-field"><div class="form-field-label">MOCN Flag</div><div class="form-field-value" style="color:#aaa;">None set</div></div>' +
+            '<div class="form-field"><div class="form-field-label">T-Systems</div><div class="form-field-value" style="color:#aaa;">None set</div></div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="form-field"><div class="form-field-label">SA Duration (Minutes)</div><div class="form-field-value" style="color:#aaa;">Unavailable CI ID</div></div>' +
+          '</div>' +
+          '<span class="badge badge-risk" style="position:absolute;bottom:12px;left:12px;">' + req.risk + '</span>' +
+          '<div style="position:absolute;bottom:0;left:12px;right:12px;border-top:1px solid #e4e6ea;"></div>' +
+        '</div>' +
+
+        '<div class="form-section">' +
+          '<div class="form-field-label">Request Type</div>' +
+          '<div class="form-field-value">RequestChangeRelation</div>' +
+        '</div>' +
+
+        '<div class="form-section" style="padding:0;border-bottom:none;">' +
+          '<div style="display:flex;border-bottom:1px solid #e4e6ea;">' +
+            '<div class="filter-col">Type ' + SORT_ARROWS + '</div>' +
+            '<div class="filter-col">Number ' + SORT_ARROWS + '</div>' +
+            '<div class="filter-col">Description ' + SORT_ARROWS + '</div>' +
+            '<div class="filter-col">View ' + SORT_ARROWS + '</div>' +
+            '<div class="filter-col">Severity ' + SORT_ARROWS + '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="form-section" style="min-height:80px;display:flex;align-items:center;justify-content:center;border-bottom:none;">' +
+          '<span style="font-size:13px;font-weight:300;color:#aaa;">No items.</span>' +
+        '</div>' +
+
+        '<div style="border-top:1px solid #e4e6ea;margin:0 -12px;">' +
+          '<div class="body-tabs">' +
+            '<button class="body-tab active" onclick="switchBodyTab(\'tasks\', this)">Tasks <span style="display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;background:#f97316;color:#fff;font-size:11px;font-weight:600;border-radius:2px;margin-left:4px;padding:0 3px;">' + req.tasks.length + '</span></button>' +
+            '<button class="body-tab" onclick="switchBodyTab(\'related\', this)">Related items <span style="display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;background:#f97316;color:#fff;font-size:11px;font-weight:600;border-radius:2px;margin-left:4px;padding:0 3px;">8</span></button>' +
+            '<button class="body-tab" onclick="switchBodyTab(\'documents\', this)">Documents <span style="display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;background:#f97316;color:#fff;font-size:11px;font-weight:600;border-radius:2px;margin-left:4px;padding:0 3px;">2</span></button>' +
+            '<button class="body-tab" onclick="switchBodyTab(\'ci-outages\', this)">Configuration Items and Outages</button>' +
+            '<button class="body-tab" onclick="switchBodyTab(\'customers\', this)">Impacted Customers</button>' +
+            '<button class="body-tab" onclick="switchBodyTab(\'freeze\', this)">Freeze Periods</button>' +
+          '</div>' +
+          '<div class="body-tab-panel active" id="btab-tasks">' +
+            '<div style="padding:20px;">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #e4e6ea;">' +
+                '<div style="font-size:12px;font-weight:300;color:#777;line-height:1.5;">Tasks are ordered within each section by sequence (first to last). Tasks can\'t be moved into or out of task groups</div>' +
+                '<div style="display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:16px;">' +
+                  '<button style="background:#f97316;border:none;font-family:inherit;font-size:13px;font-weight:400;color:#fff;cursor:pointer;padding:6px 16px;border-radius:3px;">Save</button>' +
+                  '<button style="background:#e4e6ea;border:none;font-family:inherit;font-size:13px;font-weight:400;color:#1a1f2e;cursor:pointer;padding:6px 16px;border-radius:3px;">Revert</button>' +
+                '</div>' +
+              '</div>' +
+              '<table class="tasks-table" style="width:100%;border-collapse:collapse;font-size:13px;font-weight:300;">' +
+                '<thead><tr style="border-bottom:1px solid #e4e6ea;">' + taskHeads + '</tr></thead>' +
+                '<tbody>' + taskRows + '</tbody>' +
+              '</table>' +
+            '</div>' +
+          '</div>' +
+          '<div class="body-tab-panel" id="btab-related">' + RELATED_ITEMS_HTML + '</div>' +
+          '<div class="body-tab-panel" id="btab-documents">' + DOCUMENTS_HTML + '</div>' +
+          '<div class="body-tab-panel" id="btab-ci-outages">' + CI_OUTAGES_HTML + '</div>' +
+          '<div class="body-tab-panel" id="btab-customers"><div style="padding:32px 12px;text-align:center;font-size:13px;font-weight:300;color:#aaa;">No items.</div></div>' +
+          '<div class="body-tab-panel" id="btab-freeze"><div style="padding:32px 12px;text-align:center;font-size:13px;font-weight:300;color:#aaa;">No items.</div></div>' +
+        '</div>' +
+
+      '</div>' +
+    '</div>' +
+
+    sidebarHtml(req.id) +
+  '</div>';
+
+  document.getElementById('app').innerHTML = html;
+  document.title = req.id + ' — TSM Smart IT';
+  setupDesc();
+}
+
+function sidebarHtml(reqId) {
+  return '<aside class="sidebar">' +
+    '<div class="sidebar-tabs">' +
+      '<button class="active" onclick="switchTab(\'activity\', this)">Activity</button>' +
+      '<button onclick="switchTab(\'audit\', this)">Audit Log</button>' +
+      '<button onclick="switchTab(\'notification\', this)">Notification Log</button>' +
+    '</div>' +
+    '<div class="tab-panel active" id="tab-activity">' +
+      '<div class="sidebar-note"><input type="text" placeholder="Add a note" /></div>' +
+      '<div class="sidebar-feed">' +
+        '<div class="feed-item"><div class="feed-icon">' + ICON_FEED + '</div><div class="feed-body"><div class="feed-text">Status Marked: "Request For Change" by System Generated</div><div class="feed-time">a few seconds ago</div></div></div>' +
+        '<div class="feed-item"><div class="feed-icon">' + ICON_FEED + '</div><div class="feed-body"><div class="feed-text">Assigned To Change Manager: <a href="#">Allen Allbrook</a> by System Generated</div><div class="feed-time">a few seconds ago</div></div></div>' +
+        '<div class="feed-item"><div class="feed-avatar">MP</div><div class="feed-body"><div class="feed-text"><a href="#">Marco Polo</a> added a note<br>Status Transition: Draft &gt; Request For Authorization &gt; Request For Change &gt; Planning In Progress &gt; Scheduled For Review &gt; <a href="#">show more</a></div><div class="feed-time">a few seconds ago</div></div></div>' +
+        '<div class="feed-item"><div class="feed-icon">' + ICON_FEED + '</div><div class="feed-body"><div class="feed-text">New <a href="#">' + reqId + '</a> by <a href="#">Marco Polo</a></div><div class="feed-time">a few seconds ago</div></div></div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="tab-panel" id="tab-audit"><div class="empty-panel">No audit entries</div></div>' +
+    '<div class="tab-panel" id="tab-notification"><div class="empty-panel">No notifications</div></div>' +
+  '</aside>';
+}
+
+function renderTask(req, t) {
+  var backHref = '#/request/' + req.id;
+  var descValue = t.desc
+    ? '<div class="form-field-value">' + t.desc + '</div>'
+    : '<div class="form-field-value">None set</div>';
+
+  var html =
+  '<div class="page">' +
+    '<div class="content-area">' +
+
+      '<div style="padding:10px 12px 0;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:300;">' +
+        '<a href="' + backHref + '" style="color:#4f8ef7;text-decoration:none;">&#8592; ' + req.id + '</a>' +
+        '<span style="color:#bbb;">/</span>' +
+        '<span style="color:#999;">' + t.tas + '</span>' +
+      '</div>' +
+
+      '<div class="ticket-header">' +
+        '<div class="ticket-meta-row">' +
+          '<div class="ticket-meta">' +
+            '<span class="ticket-type">' +
+              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>' +
+              ' Task' +
+            '</span>' +
+            '<span class="ticket-id">' + t.tas + '</span>' +
+            '<span class="badge badge-normal">' + t.status + '</span>' +
+          '</div>' +
+          '<div class="ticket-actions">' +
+            '<button class="act-btn" title="Share">' + ICON_SHARE + '</button>' +
+            '<button class="act-btn" title="Favourite">' + ICON_STAR + '</button>' +
+            '<button class="act-btn" title="Print">' + ICON_PRINT + '</button>' +
+            '<button class="act-btn" title="Refresh">' + ICON_REFRESH + '</button>' +
+            '<button class="act-more">More &#9662;</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ticket-title">' + t.name + '</div>' +
+        '<div class="ticket-info-row">' +
+          '<div class="ticket-dates">' +
+            '<div class="ticket-date-line"><span>Created</span>' + t.created + '</div>' +
+            '<div class="ticket-date-line"><span>Updated</span>' + t.created + '</div>' +
+          '</div>' +
+          '<div class="ticket-status-inline"><span>Status</span>' + t.status + '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="ticket-status-bar">' +
+        '<div class="status-progress"><div class="status-progress-fill" style="width:45%;"></div></div>' +
+        '<div class="status-sla"><div class="sla-dot"></div>Next SLA is ' + req.target + '</div>' +
+      '</div>' +
+
+      '<div style="padding:10px 12px;border-bottom:1px solid #e4e6ea;">' +
+        '<div style="font-size:12px;font-weight:300;color:#999;">This is task of <a href="' + backHref + '" style="color:#1a9e9e;text-decoration:none;">' + req.id + '</a></div>' +
+        '<div style="font-size:13px;font-weight:300;color:#333;margin-top:4px;">' + req.title + '</div>' +
+      '</div>' +
+
+      '<div class="form-body">' +
+
+        '<div class="form-section form-grid form-grid-3">' +
+          '<div>' +
+            '<div class="form-field"><div class="form-field-label">Description</div>' + descValue + '</div>' +
+          '</div>' +
+          '<div style="padding-left:48px;">' +
+            '<div class="form-field"><div class="form-field-label">Company+</div><div class="form-field-value">T-Systems International</div></div>' +
+            '<div class="form-field"><div class="form-field-label">Requester name</div><div class="form-field-value">None set</div></div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="form-field"><div class="form-field-label">Operational category</div><div class="form-field-value">' + t.opCat + '</div></div>' +
+            '<div class="form-field"><div class="form-field-label">Product category</div><div class="form-field-value">None set</div></div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="form-section form-grid form-grid-3">' +
+          '<div style="display:flex;flex-direction:column;justify-content:space-between;">' +
+            '<div class="form-field" style="display:flex;align-items:center;gap:10px;">' +
+              '<div class="person-avatar" style="width:36px;height:36px;font-size:12px;flex-shrink:0;">&#8212;</div>' +
+              '<div><div class="form-field-label">Assigned to</div><div class="form-field-value">None set</div></div>' +
+            '</div>' +
+            '<div style="margin-top:auto;">' +
+              '<div class="form-field"><div class="form-field-label">PostalCode</div><div class="form-field-value"></div></div>' +
+              '<div class="form-field"><div class="form-field-label">City</div><div class="form-field-value"></div></div>' +
+              '<div class="form-field"><div class="form-field-label">Street</div><div class="form-field-value"></div></div>' +
+              '<div class="form-field"><div class="form-field-label">Location ID</div><div class="form-field-value"></div></div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="padding-left:48px;">' +
+            '<div class="form-field"><div class="form-field-label">Support Group</div><div class="form-field-value"></div></div>' +
+            '<div class="form-field"><div class="form-field-label">Solution Description</div><div class="form-field-value"><input class="form-input" type="text" style="max-width:160px;" /></div></div>' +
+            '<div class="form-field"><div class="form-field-label">Customer Ticket ID</div><div class="form-field-value"><input class="form-input" type="text" style="max-width:160px;" /></div></div>' +
+            '<div class="form-field"><div class="form-field-label">External Ticket ID</div><div class="form-field-value"><input class="form-input" type="text" style="max-width:160px;" /></div></div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="form-field"><div class="form-field-label">NTX ID</div><div class="form-field-value"></div></div>' +
+            '<div class="form-field"><div class="form-field-label">Main CI ID</div><div class="form-field-value"></div></div>' +
+            '<div class="form-field"><div class="form-field-label">SLA Due Date</div><div class="form-field-value"></div></div>' +
+            '<div class="form-field"><div class="form-field-label">SLA name</div><div class="form-field-value"></div></div>' +
+            '<div class="form-field"><div class="form-field-label">Service description</div><div class="form-field-value"></div></div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="form-section form-grid" style="grid-template-columns:1fr 1fr;">' +
+          '<div><div class="form-field"><div class="form-field-label">Scheduled dates</div><div class="form-field-value">' + t.schedStart + '</div><div class="form-field-value" style="margin-top:4px;">' + t.schedEnd + '</div></div></div>' +
+          '<div><div class="form-field"><div class="form-field-label">Actual dates</div><div class="form-field-value">' + t.actStart + '</div><div class="form-field-value" style="margin-top:4px;">' + t.actEnd + '</div></div></div>' +
+        '</div>' +
+
+      '</div>' +
+    '</div>' +
+
+    '<aside class="sidebar">' +
+      '<div class="sidebar-tabs">' +
+        '<button class="active" onclick="switchTaskTab(\'activity\', this)">Activity</button>' +
+        '<button onclick="switchTaskTab(\'audit\', this)">Audit Log</button>' +
+        '<button onclick="switchTaskTab(\'notification\', this)">Notification Log</button>' +
+      '</div>' +
+      '<div class="tab-panel active" id="ttab-activity">' +
+        '<div class="sidebar-note"><input type="text" placeholder="Add a note..." /></div>' +
+        '<div class="sidebar-feed">' +
+          '<div class="feed-item"><div class="feed-icon">' + ICON_FEED + '</div><div class="feed-body"><div class="feed-text">Task status set to <strong>' + t.status + '</strong> by System Generated</div><div class="feed-time">' + t.created + '</div></div></div>' +
+          '<div class="feed-item"><div class="feed-icon">' + ICON_FEED + '</div><div class="feed-body"><div class="feed-text">Task <a href="#">' + t.tas + '</a> created and assigned to group <strong>' + t.group + '</strong></div><div class="feed-time">' + t.created + '</div></div></div>' +
+          '<div class="feed-item"><div class="feed-avatar">' + t.note.init + '</div><div class="feed-body"><div class="feed-text"><a href="#">' + t.note.by + '</a> added a note — ' + t.note.text + '</div><div class="feed-time">04/06/2026 08:47 AM</div></div></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="tab-panel" id="ttab-audit"><div class="empty-panel">No audit entries</div></div>' +
+      '<div class="tab-panel" id="ttab-notification"><div class="empty-panel">No notifications</div></div>' +
+    '</aside>' +
+  '</div>';
+
+  document.getElementById('app').innerHTML = html;
+  document.title = t.tas + ' — ' + req.id;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   UI BEHAVIOUR (tabs, description toggle, table sort)
+   ────────────────────────────────────────────────────────────────────────── */
+function setupDesc() {
+  var body = document.getElementById('descBody');
+  var btn = document.getElementById('descToggle');
+  if (!body || !btn) return;
+  body.classList.remove('expanded');
+  // Only show the toggle when the text actually overflows the clamped height.
+  if (body.scrollHeight > body.clientHeight + 2) {
+    btn.style.display = 'block';
+    btn.textContent = 'Show more';
+  } else {
+    btn.style.display = 'none';
+  }
+}
+
+function toggleDesc() {
+  var body = document.getElementById('descBody');
+  var btn = document.getElementById('descToggle');
+  var expanded = body.classList.toggle('expanded');
+  btn.textContent = expanded ? 'Show less' : 'Show more';
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('#tab-activity, #tab-audit, #tab-notification').forEach(function (p) { p.classList.remove('active'); });
+  btn.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+function switchTaskTab(name, btn) {
+  document.querySelectorAll('#ttab-activity, #ttab-audit, #ttab-notification').forEach(function (p) { p.classList.remove('active'); });
+  btn.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  document.getElementById('ttab-' + name).classList.add('active');
+}
+
+function switchBodyTab(name, btn) {
+  document.querySelectorAll('.body-tab').forEach(function (b) { b.classList.remove('active'); });
+  document.querySelectorAll('.body-tab-panel').forEach(function (p) { p.classList.remove('active'); });
+  btn.classList.add('active');
+  document.getElementById('btab-' + name).classList.add('active');
+}
+
+var SVG_BOTH = '<svg width="7" height="5" viewBox="0 0 7 5"><polygon points="3.5,0 7,5 0,5" fill="#bbb"/></svg><svg width="7" height="5" viewBox="0 0 7 5"><polygon points="3.5,5 0,0 7,0" fill="#bbb"/></svg>';
+var SVG_ASC  = '<svg width="7" height="5" viewBox="0 0 7 5"><polygon points="3.5,0 7,5 0,5" fill="#555"/></svg>';
+var SVG_DESC = '<svg width="7" height="5" viewBox="0 0 7 5"><polygon points="3.5,5 0,0 7,0" fill="#555"/></svg>';
+
+function sortTable(th) {
+  var table = th.closest('table');
+  var tbody = table.querySelector('tbody');
+  if (!tbody) return;
+  var ths = Array.from(table.querySelectorAll('thead th'));
+  var colIdx = ths.indexOf(th);
+  var rows = Array.from(tbody.rows).filter(function (r) { return r.cells.length === ths.length; });
+  if (!rows.length) return;
+
+  var cur = th.dataset.sort || '';
+  var dir = cur === '' ? 'asc' : cur === 'asc' ? 'desc' : 'reset';
+
+  var i = 0;
+  rows.forEach(function (r) { if (!r.dataset.origIdx) r.dataset.origIdx = String(i); i++; });
+
+  ths.forEach(function (t) {
+    var sa = t.querySelector('.sort-arrows');
+    if (sa) sa.innerHTML = SVG_BOTH;
+    delete t.dataset.sort;
+  });
+
+  if (dir === 'reset') {
+    rows.sort(function (a, b) { return parseInt(a.dataset.origIdx) - parseInt(b.dataset.origIdx); });
+  } else {
+    th.dataset.sort = dir;
+    var sa = th.querySelector('.sort-arrows');
+    if (sa) sa.innerHTML = dir === 'asc' ? SVG_ASC : SVG_DESC;
+    rows.sort(function (a, b) {
+      var aText = a.cells[colIdx] ? a.cells[colIdx].textContent.trim() : '';
+      var bText = b.cells[colIdx] ? b.cells[colIdx].textContent.trim() : '';
+      var aNum = parseFloat(aText), bNum = parseFloat(bText);
+      if (!isNaN(aNum) && !isNaN(bNum)) return dir === 'asc' ? aNum - bNum : bNum - aNum;
+      return dir === 'asc' ? aText.localeCompare(bText) : bText.localeCompare(aText);
+    });
+  }
+  rows.forEach(function (r) { tbody.appendChild(r); });
+}
+
+document.addEventListener('click', function (e) {
+  var th = e.target.closest('th');
+  if (th && th.querySelector('.sort-arrows')) sortTable(th);
+});
+
+/* ──────────────────────────────────────────────────────────────────────────
+   ROUTER — URL drives which screen is shown (same tab, different URL)
+   ────────────────────────────────────────────────────────────────────────── */
+function router() {
+  var h = location.hash.replace(/^#/, '');
+  var m;
+
+  m = h.match(/^\/request\/([^\/]+)\/task\/([^\/]+)$/);
+  if (m) {
+    var req = findReq(m[1]);
+    var t = req && findTask(req, m[2]);
+    if (req && t) { renderTask(req, t); window.scrollTo(0, 0); return; }
+  }
+
+  m = h.match(/^\/request\/([^\/]+)$/);
+  if (m) {
+    var r = findReq(m[1]);
+    if (r) { renderRequest(r); window.scrollTo(0, 0); return; }
+  }
+
+  renderHome();
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener('hashchange', router);
+window.addEventListener('DOMContentLoaded', router);
+if (document.readyState !== 'loading') router();
+</script>
+
+</body>
+</html>
